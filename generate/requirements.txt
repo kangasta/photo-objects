@@ -1,4 +1,4 @@
 requests~=2.34
-transformers~=4.56
+transformers~=5.20
 torch~=2.8
 pillow~=13.0
