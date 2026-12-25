@@ -1,8 +1,42 @@
 version: 2
 updates:
+  # Application
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+  # CI:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
+  # Tests and development
+  - package-ecosystem: "npm"
+    directory: "/tests"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+  - package-ecosystem: "docker-compose"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+  # IaC
+  - package-ecosystem: "terraform"
+    directory: "/iac/tf"
+    schedule:
+      interval: "monthly"
     cooldown:
       default-days: 7
