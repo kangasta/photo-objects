@@ -25,6 +25,7 @@ class AuthViewTests(TestCase):
             key="test-auth-public", visibility=Visibility.PUBLIC)
         public_photo = create_dummy_photo(public_album, "waterbus.jpeg")
         cls.public_path = _path_fn(public_album.key, public_photo.filename)
+        cls.public_uuid_path = _path_fn("_uuid", public_photo.uuid)
 
         hidden_album = Album.objects.create(
             key="test-auth-hidden", visibility=Visibility.HIDDEN)
@@ -65,6 +66,10 @@ class AuthViewTests(TestCase):
 
     def test_anonymous_user_access(self):
         self._test_access([
+            ["sm/_uuid/invalid-uuid", 403],
+            ["sm/_uuid/00000000-0000-0000-0000-000000000000", 403],
+            [self.public_uuid_path('sm'), 204],
+            [self.public_uuid_path('og'), 403],
             [self.public_path('asd'), 403],
             [self.public_path('sm'), 204],
             [self.public_path('lg'), 204],

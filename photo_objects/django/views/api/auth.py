@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from django.http import HttpRequest, HttpResponse
 
 from photo_objects.django import api
@@ -21,7 +23,11 @@ def has_permission(request: HttpRequest):
 
     try:
         if album_key == "_uuid":
-            api.check_photo_access_by_uuid(request, photo_key, raw_size)
+            try:
+                photo_uuid = UUID(photo_key)
+            except ValueError:
+                return HttpResponse(status=403)
+            api.check_photo_access_by_uuid(request, photo_uuid, raw_size)
         else:
             api.check_photo_access(request, album_key, photo_key, raw_size)
         return HttpResponse(status=204)
