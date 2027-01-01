@@ -1,4 +1,4 @@
-FROM python:3.12-slim AS back
+FROM python:3.15-slim AS back
 
 ENV STATIC_ROOT=/app/static/
 ENV PHOTO_OBJECTS_HOME=/var/photo_objects/
